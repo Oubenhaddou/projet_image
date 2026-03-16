@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMAGE EDITOR</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg,#667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+        }
+        
+        .upload-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        
+        input[type="file"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .effects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .effect-button {
+            background: white;
+            border: 2px solid #667eea;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .effect-button:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .effect-button.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .result-section {
+            text-align: center;
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .result-section.show {
+            display: block;
+        }
+        
+        #resultImage {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-top: 20px;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 40px;
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .download-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        
+        .emoji {
+            font-size: 1.5em;
+        }
+
+        h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> Éditeur d'Images Créatif</h1>
+        <p class="subtitle">Téléchargez une image et appliquez des effets artistiques</p>
+        
+        <form id="imageForm" enctype="multipart/form-data">
+            <div class="upload-section">
+                <h3> Choisir une image</h3>
+                <div class="file-input-wrapper">
+                    <input type="file" name="image" id="imageInput" accept="image/*" required>
+                </div>
+                
+                <h3> Choisir un effet</h3>
+                <div class="effects-grid">
+                    <button type="button" class="effect-button active" data-effect="grayscale">
+                        <span class="emoji"></span><br>Noir & Blanc
+                    </button>
+                    <button type="button" class="effect-button" data-effect="sepia">
+                        <span class="emoji"></span><br>Sépia
+                    </button>
+                    <button type="button" class="effect-button" data-effect="neon">
+                        <span class="emoji"></span><br>Néon
+                    </button>
+                    <button type="button" class="effect-button" data-effect="invert">
+                        <span class="emoji"></span><br>Inverser
+                    </button>
+                    <button type="button" class="effect-button" data-effect="blur">
+                        <span class="emoji"></span><br>Flou
+                    </button>
+                    <button type="button" class="effect-button" data-effect="pixelate">
+                        <span class="emoji"></span><br>Pixel Art
+                    </button>
+                    <button type="button" class="effect-button" data-effect="mirror">
+                        <span class="emoji"></span><br>Miroir
+                    </button>
+                    <button type="button" class="effect-button" data-effect="edges">
+                        <span class="emoji"></span><br>Contours
+                    </button>
+                    <button type="button" class="effect-button" data-effect="glitch">
+                        <span class="emoji"></span><br>Glitch
+                    </button>
+                    <button type="button" class="effect-button" data-effect="watercolor">
+                        <span class="emoji"></span><br>Aquarelle
+                    </button>
+                    <button type="button" class="effect-button" data-effect="rotation">
+                        <span class="emoji"></span><br>Rotation 90°
+                    </button>
+                    <button type="button" class="effect-button" data-effect="contour">
+                        <span class="emoji"></span><br>Contour
+                    </button>
+                    <button type="button" class="effect-button" data-effect="sharpen">
+                        <span class="emoji"></span><br>Netteté
+                    </button>
+                    <button type="button" class="effect-button" data-effect="emboss">
+                        <span class="emoji"></span><br>Relief 3D
+                    </button>
+                </div>
+                
+                <input type="hidden" name="effect" id="selectedEffect" value="grayscale">
+                
+                <button type="submit" class="submit-btn">
+                     Appliquer l'effet
+                </button>
+            </div>
+        </form>
+        
+        <div class="result-section" id="resultSection">
+            <h2> Résultat</h2>
+            <img id="resultImage" alt="Image transformée">
+            <br>
+            <a href="#" id="downloadBtn" class="download-btn" download="image_transformed.png">
+                 Télécharger l'image
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        const effectButtons = document.querySelectorAll('.effect-button');
+        const selectedEffectInput = document.getElementById('selectedEffect');
+        const imageForm = document.getElementById('imageForm');
+        const resultSection = document.getElementById('resultSection');
+        const resultImage = document.getElementById('resultImage');
+        const downloadBtn = document.getElementById('downloadBtn');
+        
+        effectButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                effectButtons.forEach(b => b.classList.remove('active'));
+                button.classList.add('active');
+                selectedEffectInput.value = button.dataset.effect;
+            });
+        });
+        
+        imageForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(imageForm);
+            
+            try {
+                const response = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const imageUrl = URL.createObjectURL(blob);
+                    
+                    resultImage.src = imageUrl;
+                    downloadBtn.href = imageUrl;
+                    resultSection.classList.add('show');
+                    
+                    resultSection.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    alert('Erreur lors du traitement de l\'image');
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                alert('Une erreur est survenue');
+            }
+        });
+    </script>
+</body>
+</html>
